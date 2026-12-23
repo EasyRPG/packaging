@@ -1,7 +1,7 @@
 
 Name:           easyrpg-player
-Version:        0.8.1.1
-Release:        3%{?dist}
+Version:        0.8.2
+Release:        1%{?dist}
 Summary:        Game interpreter to play RPG Maker 2000, 2003 and EasyRPG games
 
 Group:          Amusements/Games/RPG
@@ -9,7 +9,7 @@ License:        GPL-3.0
 URL:            https://easyrpg.org
 Source0:        https://easyrpg.org/downloads/player/%{version}/%{name}-%{version}.tar.xz
 
-BuildRequires:  cmake
+BuildRequires:  cmake >= 3.22
 BuildRequires:  ninja
 BuildRequires:  c++_compiler
 BuildRequires:  pkgconfig
@@ -69,6 +69,9 @@ ninja -v %{?_smp_mflags} check -C %__builddir
 %{_datadir}/pixmaps/%{name}.png
 
 %changelog
+* Wed Dec 23 2026 Ghabry <gabriel-obs@ mastergk .de> - 0.8.2-1
+- Upstream update
+
 * Fri Apr 17 2026 carstene1ns <dev@ f4ke .de> - 0.8.1.1-3
 - OBS rebuild
 
