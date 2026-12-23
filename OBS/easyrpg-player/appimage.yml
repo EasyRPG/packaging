@@ -1,0 +1,13 @@
+app: easyrpg-player
+binpatch: true
+
+ingredients:
+  packages:
+    - easyrpg-player
+
+script:
+  - cp $BUILD_APPDIR/usr/share/applications/easyrpg-player.desktop $BUILD_APPDIR
+  - cp $BUILD_APPDIR/usr/share/pixmaps/easyrpg-player.png $BUILD_APPDIR
+  - cp $BUILD_SOURCE_DIR/AppRun $BUILD_APPDIR
+  - chmod +x $BUILD_APPDIR/AppRun
+  - cp -a /usr/lib/appimagetool/AppRun $BUILD_APPDIR/AppRun.orig

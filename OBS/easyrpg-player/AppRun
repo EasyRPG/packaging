@@ -1,0 +1,7 @@
+#!/bin/sh
+APPDIR="$(dirname "$(readlink -f "$0" 2>/dev/null || echo "$0")")"
+
+ICU_DATA="$APPDIR/usr/share/icu/73.2/icudt73l.dat"
+export ICU_DATA
+
+exec "$APPDIR/AppRun.orig" --project-path "$PWD" "$@"

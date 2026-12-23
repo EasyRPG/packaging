@@ -1,3 +1,10 @@
+easyrpg-player (0.8.2-1) unstable; urgency=low
+
+  * Upstream update
+  * fallback to SDL2 on distributions without SDL3
+
+ -- Ghabry <gabriel-obs@ mastergk .de>  Wed, 23 Dec 2026 12:03:54 +0100
+
 easyrpg-player (0.8.1.1-3) unstable; urgency=low
 
   * OBS rebuild
@@ -33,7 +40,7 @@ easyrpg-player (0.8-1) unstable; urgency=low
 
   * Upstream update
 
- -- Ghabry <gabriel@ mastergk .de>  Tue, 30 May 2023 02:31:24 +0200
+ -- Ghabry <gabriel-obs@ mastergk .de>  Tue, 30 May 2023 02:31:24 +0200
 
 easyrpg-player (0.7.0-4) unstable; urgency=low
 
