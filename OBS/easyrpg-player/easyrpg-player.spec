@@ -11,7 +11,11 @@ Source0:        https://easyrpg.org/downloads/player/%{version}/%{name}-%{versio
 
 BuildRequires:  cmake >= 3.22
 BuildRequires:  ninja
+%if 0%{?sle_version} == 150600 && 0%{?is_opensuse}
+BuildRequires:  gcc13-c++
+%else
 BuildRequires:  c++_compiler
+%endif
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(liblcf)
 # Fallback to SDL2 when SDL3 is missing or too old
@@ -50,6 +54,9 @@ to play all games created with them as the original game interpreter
 
 %build
 %define __builder ninja
+%if 0%{?sle_version} == 150600 && 0%{?is_opensuse}
+export CXX=/usr/bin/g++-13
+%endif
 SDL_FLAGS=$(pkg-config --atleast-version=3.4.0 sdl3 || echo -DPLAYER_TARGET_PLATFORM=SDL2)
 %cmake -DPLAYER_WITH_NATIVE_MIDI=OFF $SDL_FLAGS
 %cmake_build
@@ -74,6 +81,7 @@ ninja -v %{?_smp_mflags} check -C %__builddir
 * Wed Dec 23 2026 Ghabry <gabriel-obs@ mastergk .de> - 0.8.2-1
 - Upstream update
 - fallback to SDL2 on distributions without SDL3
+- Build with GCC 13 on openSUSE Leap 15.6
 
 * Fri Apr 17 2026 carstene1ns <dev@ f4ke .de> - 0.8.1.1-3
 - OBS rebuild
