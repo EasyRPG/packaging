@@ -1,7 +1,7 @@
 
 Name:           liblcf
-Version:        0.8.1
-Release:        3%{?dist}
+Version:        0.8.2
+Release:        1%{?dist}
 Summary:        RPG Maker 2000/2003 and EasyRPG game data library
 
 Group:          System/Libraries
@@ -9,7 +9,7 @@ License:        MIT
 URL:            https://easyrpg.org
 Source0:        https://easyrpg.org/downloads/player/%{version}/%{name}-%{version}.tar.xz
 
-BuildRequires:  cmake
+BuildRequires:  cmake >= 3.22
 BuildRequires:  ninja
 %if 0%{?sle_version} == 150600 && 0%{?is_opensuse}
 BuildRequires:  gcc10-c++
@@ -94,6 +94,9 @@ ninja -v %{?_smp_mflags} check -C %__builddir
 %{_bindir}/lcfstrings
 
 %changelog
+* Wed Dec 23 2026 Ghabry <gabriel-obs@ mastergk .de> - 0.8.2-1
+- Upstream update
+
 * Fri Apr 17 2026 carstene1ns <dev@ f4ke .de> - 0.8.1-3
 - OBS rebuild
 
