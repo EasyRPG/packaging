@@ -1,6 +1,7 @@
 easyrpg-player (0.8.2-1) unstable; urgency=low
 
   * Upstream update
+  * fallback to SDL2 on distributions without SDL3
 
  -- Ghabry <gabriel-obs@ mastergk .de>  Wed, 23 Dec 2026 12:03:54 +0100
 

@@ -14,7 +14,8 @@ BuildRequires:  ninja
 BuildRequires:  c++_compiler
 BuildRequires:  pkgconfig
 BuildRequires:  pkgconfig(liblcf)
-BuildRequires:  pkgconfig(sdl2)
+# Fallback to SDL2 when SDL3 is missing or too old
+BuildRequires:  (pkgconfig(sdl3) >= 3.4.0 or pkgconfig(sdl2))
 BuildRequires:  pkgconfig(fmt)
 BuildRequires:  pkgconfig(pixman-1)
 BuildRequires:  pkgconfig(freetype2)
@@ -49,7 +50,8 @@ to play all games created with them as the original game interpreter
 
 %build
 %define __builder ninja
-%cmake -DPLAYER_WITH_NATIVE_MIDI=OFF
+SDL_FLAGS=$(pkg-config --atleast-version=3.4.0 sdl3 || echo -DPLAYER_TARGET_PLATFORM=SDL2)
+%cmake -DPLAYER_WITH_NATIVE_MIDI=OFF $SDL_FLAGS
 %cmake_build
 
 %install
@@ -71,6 +73,7 @@ ninja -v %{?_smp_mflags} check -C %__builddir
 %changelog
 * Wed Dec 23 2026 Ghabry <gabriel-obs@ mastergk .de> - 0.8.2-1
 - Upstream update
+- fallback to SDL2 on distributions without SDL3
 
 * Fri Apr 17 2026 carstene1ns <dev@ f4ke .de> - 0.8.1.1-3
 - OBS rebuild

@@ -8,7 +8,7 @@ arch=('x86_64')
 url="https://easyrpg.org"
 license=('GPL-3.0-or-later')
 makedepends=('cmake' 'ninja' 'nlohmann-json')
-depends=("liblcf>=${pkgver:0:5}" 'sdl2' 'libpng' 'pixman' 'fmt' 'freetype2' 'harfbuzz'
+depends=("liblcf>=${pkgver:0:5}" 'sdl3' 'libpng' 'pixman' 'fmt' 'freetype2' 'harfbuzz'
          'mpg123' 'libsndfile' 'libvorbis' 'opusfile' 'speexdsp' 'lhasa'
          'hicolor-icon-theme' 'fluidsynth')
 optdepends=('alsa-lib: native MIDI playback (needs sequencer)'
