@@ -107,7 +107,7 @@ ninja -v %{?_smp_mflags} check -C %__builddir
 - OBS rebuild
 - Switch to CMake/Ninja
 
-* Tue May 30 2023 Ghabry <gabriel@ mastergk .de> - 0.8-1
+* Tue May 30 2023 Ghabry <gabriel-obs@ mastergk .de> - 0.8-1
 - Upstream Update
 
 * Tue Jun 14 2022 carstene1ns <dev@ f4ke .de> - 0.7.0-3
